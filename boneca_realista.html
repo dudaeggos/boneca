@@ -1,1 +1,468 @@
-<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Boneca</title></head><body><h1>Boneca Realista</h1><p>Arquivo do jogo criado com sucesso.</p></body></html>
+informatica
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fashion Doll — Jogo de Moda</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:#f5f0eb;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:20px}
+#app{display:flex;gap:0;min-height:620px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,0.08);width:100%;max-width:780px}
+#stage{flex:0 0 260px;display:flex;flex-direction:column;align-items:center;padding:16px 12px;border-right:1px solid #e8e4de;background:#f9f6f2}
+#runway{width:200px;height:480px;position:relative}
+#look-name{font-size:11px;letter-spacing:.12em;color:#888;text-align:center;margin-top:10px;text-transform:uppercase}
+#btn-ok{margin-top:10px;border:none;background:#1a1a1a;color:#fff;border-radius:20px;padding:8px 22px;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:background .2s}
+#btn-ok:hover{background:#333}
+.panel{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.sec-title{font-size:10px;letter-spacing:.14em;color:#aaa;font-weight:500;text-transform:uppercase;margin-bottom:6px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.ob{border:1px solid #ddd;border-radius:20px;padding:5px 13px;font-size:12px;cursor:pointer;background:#fff;color:#222;transition:all .15s;letter-spacing:.02em}
+.ob:hover{background:#f0ece8}
+.ob.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.cb{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:transform .15s,border-color .15s;flex-shrink:0}
+.cb:hover{transform:scale(1.2)}
+.cb.on{border-color:#1a1a1a}
+.div{height:1px;background:#ece8e2}
+#confbox{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:8px}
+.cf{position:absolute;border-radius:1px;animation:cf 1.4s ease-in forwards}
+@keyframes cf{0%{transform:translateY(-8px) rotate(0);opacity:1}100%{transform:translateY(500px) rotate(600deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="stage">
+  <div id="runway">
+    <div id="confbox"></div>
+    <svg id="doll" width="200" height="480" viewBox="0 0 200 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8cba8"/><stop offset="100%" stop-color="#e8a87c"/></linearGradient>
+        <linearGradient id="faceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8cba8"/><stop offset="100%" stop-color="#f0b07a"/></linearGradient>
+      </defs>
+      <g id="layer-hair-back"></g>
+      <g id="layer-body"><rect x="72" y="152" width="56" height="90" rx="10" fill="url(#skinG)"/></g>
+      <g id="layer-outfit-bottom"></g>
+      <g id="layer-legs">
+        <path d="M83,235 Q80,320 79,430" stroke="#f5c5a0" stroke-width="19" fill="none" stroke-linecap="round"/>
+        <path d="M117,235 Q120,320 121,430" stroke="#f5c5a0" stroke-width="19" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="layer-shoes"></g>
+      <g id="layer-sleeves"></g>
+      <g id="layer-arms">
+        <path d="M73,168 Q48,200 40,235" stroke="#f5c5a0" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M127,168 Q152,200 160,235" stroke="#f5c5a0" stroke-width="14" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="layer-outfit-top"></g>
+      <g id="layer-hands">
+        <ellipse cx="37" cy="240" rx="9" ry="12" fill="url(#skinG)"/>
+        <ellipse cx="163" cy="240" rx="9" ry="12" fill="url(#skinG)"/>
+      </g>
+      <g id="layer-neck"><rect x="89" y="128" width="22" height="26" rx="5" fill="url(#faceG)"/></g>
+      <g id="layer-head">
+        <ellipse cx="100" cy="92" rx="40" ry="46" fill="url(#faceG)"/>
+        <ellipse cx="68" cy="106" rx="7" ry="5" fill="#ffb3c6" opacity=".4"/>
+        <ellipse cx="132" cy="106" rx="7" ry="5" fill="#ffb3c6" opacity=".4"/>
+        <ellipse cx="87" cy="95" rx="8.5" ry="9.5" fill="#fff"/>
+        <ellipse cx="113" cy="95" rx="8.5" ry="9.5" fill="#fff"/>
+        <ellipse cx="87" cy="96" rx="5.5" ry="6.5" fill="#5c3d1e"/>
+        <ellipse cx="113" cy="96" rx="5.5" ry="6.5" fill="#5c3d1e"/>
+        <ellipse cx="87" cy="96" rx="2.8" ry="3.2" fill="#0a0a0a"/>
+        <ellipse cx="113" cy="96" rx="2.8" ry="3.2" fill="#0a0a0a"/>
+        <circle cx="89.5" cy="93" r="2" fill="#fff" opacity=".75"/>
+        <circle cx="115.5" cy="93" r="2" fill="#fff" opacity=".75"/>
+        <path d="M83,112 Q86,115 87,112" fill="none" stroke="#c8806a" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M113,112 Q114,115 117,112" fill="none" stroke="#c8806a" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M89,122 Q100,130 111,122" fill="none" stroke="#d4607a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M89,122 Q100,126 111,122" fill="#d4607a" opacity=".4"/>
+        <path d="M79,81 Q85,77 93,79" fill="none" stroke="#4a2c1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M107,79 Q115,77 121,81" fill="none" stroke="#4a2c1a" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="layer-hair-front"></g>
+      <g id="layer-accessory"></g>
+    </svg>
+  </div>
+  <div id="look-name">Estilo casual</div>
+  <button id="btn-ok" onclick="celebrate()">Aprovado ✦</button>
+</div>
+
+<div class="panel">
+  <div>
+    <div class="sec-title">Tom de pele</div>
+    <div class="opts">
+      <div class="cb on" style="background:#f5c5a0" onclick="setSkin('light')" title="Clara"></div>
+      <div class="cb" style="background:#d4956a" onclick="setSkin('medium')" title="Média"></div>
+      <div class="cb" style="background:#a0522d" onclick="setSkin('dark')" title="Morena"></div>
+      <div class="cb" style="background:#5c3317" onclick="setSkin('deep')" title="Negra"></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div>
+    <div class="sec-title">Look completo</div>
+    <div class="opts">
+      <button class="ob on" onclick="applyLook('casual')">Casual</button>
+      <button class="ob" onclick="applyLook('glam')">Glam</button>
+      <button class="ob" onclick="applyLook('streetwear')">Streetwear</button>
+      <button class="ob" onclick="applyLook('resort')">Resort</button>
+      <button class="ob" onclick="applyLook('power')">Power suit</button>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div>
+    <div class="sec-title">Peça de cima</div>
+    <div class="opts">
+      <button class="ob on" id="top-crop" onclick="setTop('crop')">Cropped</button>
+      <button class="ob" id="top-blouse" onclick="setTop('blouse')">Blusa solta</button>
+      <button class="ob" id="top-blazer" onclick="setTop('blazer')">Blazer</button>
+      <button class="ob" id="top-bodysuit" onclick="setTop('bodysuit')">Bodysuit</button>
+      <button class="ob" id="top-off" onclick="setTop('off')">Off-shoulder</button>
+    </div>
+    <div class="opts" style="margin-top:8px" id="top-pal">
+      <div class="cb on" style="background:#e8d5c0" onclick="setTopC('#e8d5c0','#c4a882')"></div>
+      <div class="cb" style="background:#1a1a2e" onclick="setTopC('#1a1a2e','#0d0d1a')"></div>
+      <div class="cb" style="background:#e8c0c0" onclick="setTopC('#e8c0c0','#d4908a')"></div>
+      <div class="cb" style="background:#c0d4e8" onclick="setTopC('#c0d4e8','#8ab4d4')"></div>
+      <div class="cb" style="background:#c8e8c0" onclick="setTopC('#c8e8c0','#8abf80')"></div>
+      <div class="cb" style="background:#e8e0c0" onclick="setTopC('#e8e0c0','#c4b870')"></div>
+      <div class="cb" style="background:#d4c0e8" onclick="setTopC('#d4c0e8','#a888cc')"></div>
+      <div class="cb" style="background:#f0f0f0" onclick="setTopC('#f0f0f0','#cccccc')"></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div>
+    <div class="sec-title">Peça de baixo</div>
+    <div class="opts">
+      <button class="ob on" id="bot-mini" onclick="setBot('mini')">Mini saia</button>
+      <button class="ob" id="bot-midi" onclick="setBot('midi')">Midi saia</button>
+      <button class="ob" id="bot-calca" onclick="setBot('calca')">Calça wide</button>
+      <button class="ob" id="bot-jeans" onclick="setBot('jeans')">Jeans</button>
+      <button class="ob" id="bot-cargo" onclick="setBot('cargo')">Cargo</button>
+    </div>
+    <div class="opts" style="margin-top:8px" id="bot-pal">
+      <div class="cb on" style="background:#2d2d2d" onclick="setBotC('#2d2d2d')"></div>
+      <div class="cb" style="background:#4a7baa" onclick="setBotC('#4a7baa')"></div>
+      <div class="cb" style="background:#c8b8a0" onclick="setBotC('#c8b8a0')"></div>
+      <div class="cb" style="background:#8a6a8a" onclick="setBotC('#8a6a8a')"></div>
+      <div class="cb" style="background:#e8e0d0" onclick="setBotC('#e8e0d0')"></div>
+      <div class="cb" style="background:#1a3a1a" onclick="setBotC('#1a3a1a')"></div>
+      <div class="cb" style="background:#a05a5a" onclick="setBotC('#a05a5a')"></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div>
+    <div class="sec-title">Sapatos</div>
+    <div class="opts">
+      <button class="ob on" id="shoe-heels" onclick="setShoe('heels')">Scarpin</button>
+      <button class="ob" id="shoe-boots" onclick="setShoe('boots')">Ankle boot</button>
+      <button class="ob" id="shoe-sneaker" onclick="setShoe('sneaker')">Sneaker</button>
+      <button class="ob" id="shoe-sandal" onclick="setShoe('sandal')">Sandália</button>
+      <button class="ob" id="shoe-mule" onclick="setShoe('mule')">Mule</button>
+    </div>
+    <div class="opts" style="margin-top:8px" id="shoe-pal">
+      <div class="cb on" style="background:#1a1a1a" onclick="setShoeC('#1a1a1a','#333')"></div>
+      <div class="cb" style="background:#f5f0e8" onclick="setShoeC('#f5f0e8','#d4c8b0')"></div>
+      <div class="cb" style="background:#8b4513" onclick="setShoeC('#8b4513','#5c2d0a')"></div>
+      <div class="cb" style="background:#d4af37" onclick="setShoeC('#d4af37','#a8890a')"></div>
+      <div class="cb" style="background:#c41e3a" onclick="setShoeC('#c41e3a','#8b0a1a')"></div>
+      <div class="cb" style="background:#4a4a8a" onclick="setShoeC('#4a4a8a','#2a2a6a')"></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div>
+    <div class="sec-title">Cabelo</div>
+    <div class="opts">
+      <button class="ob on" id="hair-longo" onclick="setHair('longo')">Longo liso</button>
+      <button class="ob" id="hair-bob" onclick="setHair('bob')">Bob</button>
+      <button class="ob" id="hair-ondas" onclick="setHair('ondas')">Ondas</button>
+      <button class="ob" id="hair-coque" onclick="setHair('coque')">Coque</button>
+      <button class="ob" id="hair-afro" onclick="setHair('afro')">Afro</button>
+    </div>
+    <div class="opts" style="margin-top:8px" id="hair-pal">
+      <div class="cb on" style="background:#1a0a00" onclick="setHairC('#1a0a00','#0a0500')"></div>
+      <div class="cb" style="background:#6b3a1a" onclick="setHairC('#6b3a1a','#3d2010')"></div>
+      <div class="cb" style="background:#c8a060" onclick="setHairC('#c8a060','#a07830')"></div>
+      <div class="cb" style="background:#f0d080" onclick="setHairC('#f0d080','#d0a840')"></div>
+      <div class="cb" style="background:#c0c0c0" onclick="setHairC('#c0c0c0','#909090')"></div>
+      <div class="cb" style="background:#c84090" onclick="setHairC('#c84090','#a02070')"></div>
+      <div class="cb" style="background:#4060d0" onclick="setHairC('#4060d0','#2040a0')"></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div>
+    <div class="sec-title">Acessórios</div>
+    <div class="opts">
+      <button class="ob on" id="acc-none" onclick="setAcc('none')">Nenhum</button>
+      <button class="ob" id="acc-earrings" onclick="setAcc('earrings')">Brincos</button>
+      <button class="ob" id="acc-necklace" onclick="setAcc('necklace')">Colar</button>
+      <button class="ob" id="acc-hat" onclick="setAcc('hat')">Boné</button>
+      <button class="ob" id="acc-bag" onclick="setAcc('bag')">Bolsa</button>
+      <button class="ob" id="acc-glasses" onclick="setAcc('glasses')">Óculos</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const skins={
+  light:{face:'#f8cba8',body:'#f5c5a0',dark:'#e8a87c',g0:'#f8cba8',g1:'#e8a87c'},
+  medium:{face:'#d4956a',body:'#c8804a',dark:'#a05c30',g0:'#d4956a',g1:'#b86a30'},
+  dark:{face:'#a0522d',body:'#8b4513',dark:'#5c2d0a',g0:'#a0522d',g1:'#6b2d0a'},
+  deep:{face:'#5c3317',body:'#4a2810',dark:'#2d1508',g0:'#5c3317',g1:'#2d1008'}
+};
+const looks={
+  casual:{top:'crop',topC:'#e8d5c0',topCD:'#c4a882',bot:'mini',botC:'#2d2d2d',shoe:'heels',shoeC:'#1a1a1a',shoeCD:'#333',hair:'longo',acc:'none',name:'Estilo casual'},
+  glam:{top:'off',topC:'#1a1a2e',topCD:'#0d0d1a',bot:'midi',botC:'#8a6a8a',shoe:'heels',shoeC:'#d4af37',shoeCD:'#a8890a',hair:'ondas',acc:'necklace',name:'Glam Night'},
+  streetwear:{top:'bodysuit',topC:'#1a1a2e',topCD:'#0d0d1a',bot:'cargo',botC:'#4a4a4a',shoe:'sneaker',shoeC:'#f5f0e8',shoeCD:'#d4c8b0',hair:'afro',acc:'hat',name:'Streetwear'},
+  resort:{top:'blouse',topC:'#c0d4e8',topCD:'#8ab4d4',bot:'midi',botC:'#e8e0d0',shoe:'sandal',shoeC:'#f5f0e8',shoeCD:'#d4c8b0',hair:'coque',acc:'earrings',name:'Resort chic'},
+  power:{top:'blazer',topC:'#2d2d4a',topCD:'#1a1a30',bot:'calca',botC:'#2d2d4a',shoe:'mule',shoeC:'#1a1a1a',shoeCD:'#333',hair:'bob',acc:'none',name:'Power suit'}
+};
+
+let S={skin:'light',top:'crop',topC:'#e8d5c0',topCD:'#c4a882',bot:'mini',botC:'#2d2d2d',shoe:'heels',shoeC:'#1a1a1a',shoeCD:'#333',hair:'longo',hairC:'#1a0a00',hairCD:'#0a0500',acc:'none'};
+
+function doll(){return document.getElementById('doll')}
+function g(id){return doll().getElementById(id)}
+function isPants(b){return b==='calca'||b==='jeans'||b==='cargo';}
+
+function setSkin(k){S.skin=k;document.querySelectorAll('#stage .cb').forEach(b=>b.classList.remove('on'));event.target.classList.add('on');draw();}
+function setTop(t){S.top=t;clrGroup('top');document.getElementById('top-'+t).classList.add('on');draw();}
+function setBot(b){S.bot=b;clrGroup('bot');document.getElementById('bot-'+b).classList.add('on');draw();}
+function setShoe(s){S.shoe=s;clrGroup('shoe');document.getElementById('shoe-'+s).classList.add('on');draw();}
+function setHair(h){S.hair=h;clrGroup('hair');document.getElementById('hair-'+h).classList.add('on');draw();}
+function setAcc(a){S.acc=a;clrGroup('acc');document.getElementById('acc-'+a).classList.add('on');draw();}
+function setTopC(c,cd){S.topC=c;S.topCD=cd;palOn(event.target,'top-pal');draw();}
+function setBotC(c){S.botC=c;palOn(event.target,'bot-pal');draw();}
+function setShoeC(c,cd){S.shoeC=c;S.shoeCD=cd||c;palOn(event.target,'shoe-pal');draw();}
+function setHairC(c,cd){S.hairC=c;S.hairCD=cd||c;palOn(event.target,'hair-pal');draw();}
+function palOn(el,pal){document.getElementById(pal).querySelectorAll('.cb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function clrGroup(pref){document.querySelectorAll('[id^="'+pref+'-"]').forEach(b=>b.classList.remove('on'));}
+
+function applyLook(k){
+  const L=looks[k];
+  S={...S,...L};
+  document.querySelectorAll('.ob').forEach(b=>b.classList.remove('on'));
+  document.querySelector('[onclick="applyLook(\''+k+'\')"]').classList.add('on');
+  ['top','bot','shoe','hair','acc'].forEach(pref=>{
+    const el=document.getElementById(pref+'-'+S[pref]);
+    if(el)el.classList.add('on');
+  });
+  document.getElementById('look-name').textContent=L.name;
+  draw();
+}
+
+function draw(){
+  const sk=skins[S.skin];
+  const sv=doll();
+  sv.querySelector('#skinG stop:nth-child(1)').setAttribute('stop-color',sk.g0);
+  sv.querySelector('#skinG stop:nth-child(2)').setAttribute('stop-color',sk.g1);
+  sv.querySelector('#faceG stop:nth-child(1)').setAttribute('stop-color',sk.face);
+  sv.querySelector('#faceG stop:nth-child(2)').setAttribute('stop-color',sk.dark);
+  sv.querySelector('#layer-body rect').setAttribute('fill','url(#skinG)');
+  sv.querySelector('#layer-neck rect').setAttribute('fill','url(#faceG)');
+  sv.querySelectorAll('#layer-arms path').forEach(p=>p.setAttribute('stroke',sk.body));
+  drawHair(sk);
+  drawBottom(sk);
+  drawSleeves(sk);
+  drawTop(sk);
+  drawShoes();
+  drawAccessory();
+}
+
+function drawHair(sk){
+  const c=S.hairC||'#1a0a00', cd=S.hairCD||'#0a0500';
+  const fb=g('layer-hair-back'), ff=g('layer-hair-front');
+  fb.innerHTML=''; ff.innerHTML='';
+  if(S.hair==='longo'){
+    fb.innerHTML=`<ellipse cx="100" cy="62" rx="42" ry="30" fill="${c}"/>
+    <path d="M58,62 Q52,180 55,300" stroke="${c}" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <path d="M142,62 Q148,180 145,300" stroke="${c}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
+    ff.innerHTML=`<path d="M68,50 Q100,38 132,50 Q138,68 130,78 Q100,70 70,78 Q62,68 68,50 Z" fill="${c}"/>
+    <path d="M62,76 Q56,90 60,100" stroke="${cd}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M138,76 Q144,90 140,100" stroke="${cd}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  } else if(S.hair==='bob'){
+    fb.innerHTML=`<ellipse cx="100" cy="62" rx="42" ry="28" fill="${c}"/>
+    <path d="M58,62 Q54,130 60,160" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M142,62 Q146,130 140,160" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <rect x="58" y="128" width="84" height="32" rx="16" fill="${c}"/>`;
+    ff.innerHTML=`<path d="M68,50 Q100,40 132,50 Q138,68 130,76 Q100,68 70,76 Q62,68 68,50 Z" fill="${c}"/>`;
+  } else if(S.hair==='ondas'){
+    fb.innerHTML=`<ellipse cx="100" cy="62" rx="42" ry="28" fill="${c}"/>
+    <path d="M58,62 Q45,120 55,170 Q45,220 55,270" stroke="${c}" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <path d="M142,62 Q155,120 145,170 Q155,220 145,270" stroke="${c}" stroke-width="24" fill="none" stroke-linecap="round"/>`;
+    ff.innerHTML=`<path d="M68,50 Q100,40 132,50 Q138,68 130,78 Q100,70 70,78 Q62,68 68,50 Z" fill="${c}"/>
+    <path d="M63,78 Q55,98 62,114" stroke="${cd}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M137,78 Q145,98 138,114" stroke="${cd}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  } else if(S.hair==='coque'){
+    fb.innerHTML=`<ellipse cx="100" cy="62" rx="42" ry="28" fill="${c}"/>
+    <circle cx="100" cy="36" r="16" fill="${c}"/><circle cx="100" cy="36" r="10" fill="${cd}"/>`;
+    ff.innerHTML=`<path d="M68,50 Q100,40 132,50 Q138,64 132,74 Q100,66 68,74 Q62,64 68,50 Z" fill="${c}"/>
+    <path d="M64,76 Q60,90 65,100" stroke="${cd}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M136,76 Q140,90 135,100" stroke="${cd}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  } else if(S.hair==='afro'){
+    fb.innerHTML=`<ellipse cx="100" cy="75" rx="58" ry="54" fill="${c}"/>`;
+    ff.innerHTML=`<path d="M44,80 Q40,60 55,52" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M156,80 Q160,60 145,52" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  }
+}
+
+function drawBottom(sk){
+  const el=g('layer-outfit-bottom');
+  el.innerHTML='';
+  const c=S.botC;
+  const legs=g('layer-legs');
+  if(S.bot==='mini'){
+    legs.querySelectorAll('path').forEach(p=>p.setAttribute('stroke',sk.body));
+    el.innerHTML=`<path d="M70,232 L72,152 L128,152 L130,232 Q100,248 70,232 Z" fill="${c}"/>
+    <path d="M70,232 Q100,248 130,232" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+    <line x1="100" y1="154" x2="100" y2="244" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>`;
+  } else if(S.bot==='midi'){
+    legs.querySelectorAll('path').forEach(p=>p.setAttribute('stroke',sk.body));
+    el.innerHTML=`<path d="M70,232 L72,152 L128,152 L130,232 Q136,310 136,380 Q100,395 64,380 Q64,310 70,232 Z" fill="${c}"/>
+    <path d="M70,232 Q100,248 130,232" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+    <path d="M66,340 Q100,352 134,340" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+    <line x1="100" y1="154" x2="100" y2="388" stroke="rgba(0,0,0,0.07)" stroke-width="1"/>`;
+  } else if(S.bot==='calca'){
+    legs.querySelectorAll('path').forEach(p=>p.setAttribute('stroke',c));
+    el.innerHTML=`<path d="M72,152 L128,152 L130,282 Q115,284 110,430 Q100,433 90,430 Q85,284 70,282 Z" fill="${c}"/>
+    <line x1="100" y1="154" x2="100" y2="282" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/>`;
+  } else if(S.bot==='jeans'){
+    legs.querySelectorAll('path').forEach(p=>p.setAttribute('stroke',c));
+    el.innerHTML=`<path d="M72,152 L128,152 L130,282 Q115,284 110,430 Q100,433 90,430 Q85,284 70,282 Z" fill="${c}"/>
+    <line x1="100" y1="154" x2="100" y2="282" stroke="#3a6a9a" stroke-width="2"/>
+    <path d="M80,292 Q85,302 80,312" fill="none" stroke="#3a6a9a" stroke-width="1.5"/>`;
+  } else if(S.bot==='cargo'){
+    legs.querySelectorAll('path').forEach(p=>p.setAttribute('stroke',c));
+    el.innerHTML=`<path d="M72,152 L128,152 L130,282 Q115,284 110,430 Q100,433 90,430 Q85,284 70,282 Z" fill="${c}"/>
+    <rect x="68" y="298" width="18" height="22" rx="3" fill="${c}" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+    <rect x="114" y="298" width="18" height="22" rx="3" fill="${c}" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+    <line x1="100" y1="154" x2="100" y2="282" stroke="rgba(0,0,0,0.1)" stroke-width="2"/>`;
+  }
+}
+
+function drawSleeves(sk){
+  const el=g('layer-sleeves');
+  el.innerHTML='';
+  const c=S.topC;
+  if(S.top==='blouse'){
+    el.innerHTML=`
+      <path d="M73,168 Q48,200 40,235" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M127,168 Q152,200 160,235" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
+  } else if(S.top==='blazer'){
+    const cd=S.topCD;
+    el.innerHTML=`
+      <path d="M73,168 Q48,200 40,235" stroke="${cd}" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M127,168 Q152,200 160,235" stroke="${cd}" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M73,168 Q48,200 40,235" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M127,168 Q152,200 160,235" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
+  }
+}
+
+function drawTop(sk){
+  const el=g('layer-outfit-top');
+  el.innerHTML='';
+  const c=S.topC, cd=S.topCD;
+  if(S.top==='crop'){
+    el.innerHTML=`<path d="M72,152 L128,152 L128,210 Q100,220 72,210 Z" fill="${c}"/>
+    <rect x="84" y="152" width="8" height="22" rx="3" fill="${c}"/>
+    <rect x="108" y="152" width="8" height="22" rx="3" fill="${c}"/>`;
+  } else if(S.top==='blouse'){
+    el.innerHTML=`<path d="M55,168 Q64,152 128,152 L136,168 L132,242 Q100,250 68,242 Z" fill="${c}"/>
+    <path d="M145,168 Q136,152 72,152 L64,168" fill="${c}"/>
+    <path d="M68,160 Q100,166 132,160" fill="none" stroke="${cd}" stroke-width="1"/>`;
+  } else if(S.top==='blazer'){
+    el.innerHTML=`<path d="M46,168 Q58,150 128,150 L154,168 L148,172 L132,244 Q100,252 68,244 L52,172 Z" fill="${c}"/>
+    <path d="M100,154 L94,246" stroke="${cd}" stroke-width="1.5"/>
+    <path d="M82,163 Q100,158 118,163" fill="none" stroke="${cd}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="90" y="184" width="8" height="4" rx="1" fill="${cd}"/>
+    <path d="M46,168 Q52,160 68,160 L68,244 Q52,240 46,168 Z" fill="${cd}" opacity=".18"/>
+    <path d="M154,168 Q148,160 132,160 L132,244 Q148,240 154,168 Z" fill="${cd}" opacity=".18"/>`;
+  } else if(S.top==='bodysuit'){
+    el.innerHTML=`<path d="M76,152 L124,152 L124,242 Q100,246 76,242 Z" fill="${c}"/>
+    <path d="M90,152 Q100,157 110,152" fill="none" stroke="${cd}" stroke-width="1.5"/>`;
+  } else if(S.top==='off'){
+    el.innerHTML=`<path d="M62,162 L138,162 L136,242 Q100,250 64,242 Z" fill="${c}"/>
+    <path d="M60,162 Q100,172 140,162" fill="none" stroke="${cd}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }
+}
+
+function drawShoes(){
+  const el=g('layer-shoes');
+  el.innerHTML='';
+  const c=S.shoeC, cd=S.shoeCD||c;
+  if(S.shoe==='heels'){
+    el.innerHTML=`<path d="M70,428 Q79,432 88,430 L88,438 Q80,442 72,440 L68,438 Z" fill="${c}"/>
+    <rect x="82" y="426" width="2" height="14" rx="1" fill="${cd}"/>
+    <path d="M112,428 Q121,432 130,430 L130,438 Q122,442 114,440 L110,438 Z" fill="${c}"/>
+    <rect x="124" y="426" width="2" height="14" rx="1" fill="${cd}"/>`;
+  } else if(S.shoe==='boots'){
+    el.innerHTML=`<path d="M65,400 Q79,402 90,400 L90,440 Q84,444 72,442 Q62,440 60,430 Z" fill="${c}"/>
+    <path d="M110,400 Q124,402 135,400 L135,440 Q129,444 117,442 Q107,440 105,430 Z" fill="${c}"/>
+    <line x1="68" y1="408" x2="88" y2="408" stroke="${cd}" stroke-width="1.2"/>
+    <line x1="113" y1="408" x2="133" y2="408" stroke="${cd}" stroke-width="1.2"/>`;
+  } else if(S.shoe==='sneaker'){
+    el.innerHTML=`<path d="M66,428 Q78,424 90,428 L90,438 Q78,444 64,440 Z" fill="${c}"/>
+    <path d="M110,428 Q122,424 134,428 L134,438 Q122,444 108,440 Z" fill="${c}"/>
+    <path d="M68,432 Q78,428 88,432" fill="none" stroke="${cd}" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M112,432 Q122,428 132,432" fill="none" stroke="${cd}" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="64" y="436" width="28" height="4" rx="2" fill="#f0f0f0" opacity=".6"/>
+    <rect x="108" y="436" width="28" height="4" rx="2" fill="#f0f0f0" opacity=".6"/>`;
+  } else if(S.shoe==='sandal'){
+    el.innerHTML=`<path d="M70,430 Q79,426 88,430 L88,436 Q78,440 70,436 Z" fill="${c}"/>
+    <rect x="74" y="424" width="2" height="8" rx="1" fill="${c}"/>
+    <rect x="82" y="424" width="2" height="6" rx="1" fill="${c}"/>
+    <path d="M114,430 Q123,426 132,430 L132,436 Q122,440 114,436 Z" fill="${c}"/>
+    <rect x="118" y="424" width="2" height="8" rx="1" fill="${c}"/>
+    <rect x="126" y="424" width="2" height="6" rx="1" fill="${c}"/>`;
+  } else if(S.shoe==='mule'){
+    el.innerHTML=`<path d="M68,426 Q79,422 90,426 L90,436 Q80,440 68,438 Z" fill="${c}"/>
+    <rect x="80" y="424" width="2" height="14" rx="1" fill="${cd}"/>
+    <path d="M112,426 Q123,422 134,426 L134,436 Q124,440 112,438 Z" fill="${c}"/>
+    <rect x="124" y="424" width="2" height="14" rx="1" fill="${cd}"/>`;
+  }
+}
+
+function drawAccessory(){
+  const el=g('layer-accessory');
+  el.innerHTML='';
+  if(S.acc==='earrings'){
+    el.innerHTML=`<circle cx="60" cy="108" r="4" fill="#d4af37"/>
+    <circle cx="60" cy="116" r="3" fill="#d4af37"/>
+    <circle cx="140" cy="108" r="4" fill="#d4af37"/>
+    <circle cx="140" cy="116" r="3" fill="#d4af37"/>`;
+  } else if(S.acc==='necklace'){
+    el.innerHTML=`<path d="M76,138 Q100,152 124,138" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="100" cy="152" r="5" fill="#d4af37"/>
+    <circle cx="86" cy="148" r="3" fill="#d4af37"/>
+    <circle cx="114" cy="148" r="3" fill="#d4af37"/>`;
+  } else if(S.acc==='hat'){
+    el.innerHTML=`<rect x="66" y="52" width="68" height="12" rx="4" fill="#1a1a1a"/>
+    <path d="M72,52 Q100,38 128,52" fill="#1a1a1a"/>`;
+  } else if(S.acc==='bag'){
+    el.innerHTML=`<rect x="152" y="200" width="34" height="42" rx="6" fill="${S.topC}"/>
+    <rect x="154" y="202" width="30" height="38" rx="5" fill="${S.topCD}"/>
+    <path d="M160,202 Q165,192 175,192 Q185,192 190,202" fill="none" stroke="${S.topC}" stroke-width="3" stroke-linecap="round"/>
+    <line x1="154" y1="218" x2="184" y2="218" stroke="${S.topC}" stroke-width="1"/>`;
+  } else if(S.acc==='glasses'){
+    el.innerHTML=`<rect x="74" y="89" width="22" height="14" rx="7" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+    <rect x="104" y="89" width="22" height="14" rx="7" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+    <line x1="96" y1="96" x2="104" y2="96" stroke="#1a1a1a" stroke-width="2"/>
+    <line x1="74" y1="96" x2="62" y2="98" stroke="#1a1a1a" stroke-width="2"/>
+    <line x1="126" y1="96" x2="138" y2="98" stroke="#1a1a1a" stroke-width="2"/>`;
+  }
+}
+
+function celebrate(){
+  const box=document.getElementById('confbox');
+  box.innerHTML='';
+  const cs=['#d4af37','#c41e3a','#4a7baa','#6b3a8a','#2d8a4a','#e8c060'];
+  for(let i=0;i<32;i++){
+    const d=document.createElement('div');
+    d.className='cf';
+    d.style.cssText=`left:${Math.random()*100}%;top:-10px;width:${5+Math.random()*6}px;height:${5+Math.random()*6}px;background:${cs[i%cs.length]};animation-delay:${Math.random()*.9}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    box.appendChild(d);
+  }
+  setTimeout(()=>box.innerHTML='',2000);
+}
+
+draw();
+</script>
+</body>
+</html>
